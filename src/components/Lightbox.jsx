@@ -40,16 +40,10 @@ export default function Lightbox({
         <p className="lightbox-counter">{image.description}</p>
       </div>
       <div className="lightbox-nav">
-        <button
-          onClick={() => handlePrev(image.id)}
-          disabled={prevButtonDisabled}
-        >
+        <button onClick={handlePrev} disabled={prevButtonDisabled}>
           Prev
         </button>
-        <button
-          onClick={() => handleNext(image.id)}
-          disabled={nextButtonDisabled}
-        >
+        <button onClick={handleNext} disabled={nextButtonDisabled}>
           Next
         </button>
       </div>

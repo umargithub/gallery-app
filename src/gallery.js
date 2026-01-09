@@ -13,7 +13,7 @@ export const GALLERY_IMAGES = [
     thumbnail:
       "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=400&h=300&fit=crop",
     fullSize:
-      "https://images.unsplash.com/photo-505142468610-359e7d316be0?w=1200&h=800&fit=crop",
+      "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1200&h=800&fit=crop",
     title: "Ocean Waves",
     description: "Crashing waves on a rocky shore",
   },

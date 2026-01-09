@@ -4,37 +4,35 @@ import Lightbox from "./Lightbox";
 
 export default function ImageGallery() {
   const dialog = useRef();
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(null);
 
-  const prevButtonDisabled = selectedImage?.id === GALLERY_IMAGES[0].id;
+  const prevButtonDisabled =
+    selectedImageIndex === null || selectedImageIndex === 0;
   const nextButtonDisabled =
-    selectedImage?.id === GALLERY_IMAGES[GALLERY_IMAGES.length - 1].id;
+    selectedImageIndex === null ||
+    selectedImageIndex === GALLERY_IMAGES.length - 1;
 
-  function handleNext(id) {
-    const currentImageIndex = GALLERY_IMAGES.findIndex(
-      (item) => item.id === id
-    );
+  const selectedImage =
+    selectedImageIndex !== null ? GALLERY_IMAGES[selectedImageIndex] : null;
 
-    if (
-      currentImageIndex >= 0 &&
-      currentImageIndex < GALLERY_IMAGES.length - 1
-    ) {
-      setSelectedImage(GALLERY_IMAGES[currentImageIndex + 1]);
+  function handleNext() {
+    if (selectedImageIndex < GALLERY_IMAGES.length - 1) {
+      setSelectedImageIndex(
+        (prevSelectedImageIndex) => prevSelectedImageIndex + 1
+      );
     }
   }
 
-  function handlePrev(id) {
-    const currentImageIndex = GALLERY_IMAGES.findIndex(
-      (item) => item.id === id
-    );
-
-    if (currentImageIndex >= 0) {
-      setSelectedImage(GALLERY_IMAGES[currentImageIndex - 1]);
+  function handlePrev() {
+    if (selectedImageIndex > 0) {
+      setSelectedImageIndex(
+        (prevSelectedImageIndex) => prevSelectedImageIndex - 1
+      );
     }
   }
 
-  function handleOpen(image) {
-    setSelectedImage(image);
+  function handleOpen(index) {
+    setSelectedImageIndex(index);
     setTimeout(() => {
       dialog.current?.open();
     }, 0);
@@ -43,11 +41,11 @@ export default function ImageGallery() {
   return (
     <>
       <div className="gallery">
-        {GALLERY_IMAGES.map((image) => (
+        {GALLERY_IMAGES.map((image, index) => (
           <div
             key={image.id}
             className="gallery-item"
-            onClick={() => handleOpen(image)}
+            onClick={() => handleOpen(index)}
           >
             <img src={image.thumbnail} />
             <h2 className="gallery-item-title">{image.title}</h2>
